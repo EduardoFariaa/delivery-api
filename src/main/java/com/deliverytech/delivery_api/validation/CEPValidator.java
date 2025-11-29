@@ -1,8 +1,8 @@
 package com.deliverytech.delivery_api.validation;
 
 import java.util.regex.Pattern;
-import jakarta.validation.ConstraintValidator;
-import jakarta.validation.ConstraintValidatorContext;
+import javax.validation.ConstraintValidator;
+import javax.validation.ConstraintValidatorContext;
 
 public class CEPValidator implements ConstraintValidator<ValidCEP, String> {
 
@@ -20,7 +20,7 @@ public class CEPValidator implements ConstraintValidator<ValidCEP, String> {
             return false;
         }
 
-        String cleanCep = cep.trim().replaceAll("\s", "");
+        String cleanCep = cep.trim().replaceAll("\\s", "");
         return CEP_PATTERN.matcher(cleanCep).matches();
     }
 

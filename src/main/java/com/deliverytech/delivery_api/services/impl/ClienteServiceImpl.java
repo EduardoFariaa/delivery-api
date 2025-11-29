@@ -100,7 +100,7 @@ public class ClienteServiceImpl implements ClienteService {
         // Converter lista de entidades para lista de DTOs
         return clientesAtivos.stream()
                 .map(cliente -> modelMapper.map(cliente, ClienteResponseDTO.class))
-                .toList();
+                .collect(java.util.stream.Collectors.toList());
     }
     //buscar por nome
     @Override
@@ -110,6 +110,6 @@ public class ClienteServiceImpl implements ClienteService {
         // Converter lista de entidades para lista de DTOs
         return clientes.stream()
                 .map(cliente -> modelMapper.map(cliente, ClienteResponseDTO.class))
-                .toList();
+                .collect(java.util.stream.Collectors.toList());
     }
 }

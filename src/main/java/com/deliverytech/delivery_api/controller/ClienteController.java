@@ -4,17 +4,16 @@ import java.util.List;
 
 import com.deliverytech.delivery_api.dto.request.ClienteRequestDTO;
 import com.deliverytech.delivery_api.dto.response.ClienteResponseDTO;
+import com.deliverytech.delivery_api.services.ClienteService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
-import jakarta.validation.Valid;
+import javax.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.repository.query.Param;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import com.deliverytech.delivery_api.services.ClienteService;
 
 @RestController
 @RequestMapping("/clientes")
@@ -28,8 +27,8 @@ public class ClienteController {
     @Operation(summary = "Cadastrar cliente",
             description = "Cria um novo cliente no sistema")
     @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Cliente cadastrado com sucesso"),
-            @ApiResponse(responseCode = "404", description = "Requisição inválida"),
+            @ApiResponse(responseCode = "201", description = "Cliente cadastrado com sucesso"),
+            @ApiResponse(responseCode = "400", description = "Requisição inválida"),
             @ApiResponse(responseCode = "409", description = "Cliente já cadastrado")
     })
     public ResponseEntity<ClienteResponseDTO> cadastrar(@Valid @RequestBody ClienteRequestDTO dto) {
@@ -98,7 +97,7 @@ public class ClienteController {
         ClienteResponseDTO clienteAtualizado = clienteService.ativarDesativarCliente(id);
         return ResponseEntity.ok(clienteAtualizado);
     }
-    //buscar por nome via params
+    
     @GetMapping("/buscar")
     @Operation(summary = "Buscar clientes por nome",
             description = "Recupera uma lista de clientes que correspondem ao nome fornecido")

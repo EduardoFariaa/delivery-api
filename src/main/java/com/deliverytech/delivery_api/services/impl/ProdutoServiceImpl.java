@@ -8,7 +8,7 @@ import com.deliverytech.delivery_api.exception.BusinessException;
 import com.deliverytech.delivery_api.repository.ProdutoRepository;
 import com.deliverytech.delivery_api.repository.RestauranteRepository;
 import com.deliverytech.delivery_api.services.ProdutoService;
-import jakarta.transaction.Transactional;
+import javax.transaction.Transactional;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -116,7 +116,7 @@ public class ProdutoServiceImpl implements ProdutoService {
         return produtos.stream()
                 .filter(Produto::getDisponivel) // Filtrar apenas produtos disponíveis
                 .map(produto -> modelMapper.map(produto, ProdutoResponseDTO.class))
-                .toList();
+                .collect(java.util.stream.Collectors.toList());
     }
 
     @Override
@@ -129,7 +129,7 @@ public class ProdutoServiceImpl implements ProdutoService {
         // Converter lista de entidades para lista de DTOs
         return produtos.stream()
                 .map(produto -> modelMapper.map(produto, ProdutoResponseDTO.class))
-                .toList();
+                .collect(java.util.stream.Collectors.toList());
     }
 
     @Override
@@ -143,7 +143,7 @@ public class ProdutoServiceImpl implements ProdutoService {
         return produtos.stream()
                 .filter(produto -> produto.getPreco().compareTo(precoMinimo) >= 0)
                 .map(produto -> modelMapper.map(produto, ProdutoResponseDTO.class))
-                .toList();
+                .collect(java.util.stream.Collectors.toList());
     }
 
     @Override
@@ -156,7 +156,7 @@ public class ProdutoServiceImpl implements ProdutoService {
         // Converter lista de entidades para lista de DTOs
         return produtos.stream()
                 .map(produto -> modelMapper.map(produto, ProdutoResponseDTO.class))
-                .toList();
+                .collect(java.util.stream.Collectors.toList());
     }
     //buscar produtos com preço menor ou igual a um valor específico
     @Override
@@ -169,6 +169,6 @@ public class ProdutoServiceImpl implements ProdutoService {
         // Converter lista de entidades para lista de DTOs
         return produtos.stream()
                 .map(produto -> modelMapper.map(produto, ProdutoResponseDTO.class))
-                .toList();
+                .collect(java.util.stream.Collectors.toList());
     }
 }

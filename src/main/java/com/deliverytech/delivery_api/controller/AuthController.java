@@ -5,7 +5,7 @@ import com.deliverytech.delivery_api.dto.request.UsuarioRequestDTO;
 import com.deliverytech.delivery_api.dto.response.LoginResposeDTO;
 import com.deliverytech.delivery_api.dto.response.UsuarioResponseDTO;
 import com.deliverytech.delivery_api.services.UsuarioService;
-import jakarta.validation.Valid;
+import javax.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

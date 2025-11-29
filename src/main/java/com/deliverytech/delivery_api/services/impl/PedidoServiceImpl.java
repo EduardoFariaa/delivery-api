@@ -139,7 +139,7 @@ public class PedidoServiceImpl implements PedidoService {
         // Converter lista de entidades para lista de DTOs
         return pedidos.stream()
                 .map(pedido -> modelMapper.map(pedido, PedidoResponseDTO.class))
-                .toList();
+                .collect(java.util.stream.Collectors.toList());
     }
 
     @Override

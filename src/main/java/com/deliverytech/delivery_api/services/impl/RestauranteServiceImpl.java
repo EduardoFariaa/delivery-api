@@ -6,7 +6,7 @@ import com.deliverytech.delivery_api.entity.Restaurante;
 import com.deliverytech.delivery_api.exception.BusinessException;
 import com.deliverytech.delivery_api.projection.RelatorioVendas;
 import com.deliverytech.delivery_api.repository.RestauranteRepository;
-import jakarta.transaction.Transactional;
+import javax.transaction.Transactional;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -108,7 +108,7 @@ public class RestauranteServiceImpl implements RestauranteService {
         // Converter lista de entidades para lista de DTOs
         return restaurantes.stream()
                 .map(restaurante -> modelMapper.map(restaurante, RestauranteResponseDTO.class))
-                .toList();
+                .collect(java.util.stream.Collectors.toList());
     }
 
     @Override
@@ -121,7 +121,7 @@ public class RestauranteServiceImpl implements RestauranteService {
         // Converter lista de entidades para lista de DTOs
         return restaurantes.stream()
                 .map(restaurante -> modelMapper.map(restaurante, RestauranteResponseDTO.class))
-                .toList();
+                .collect(java.util.stream.Collectors.toList());
     }
 
     @Override
@@ -134,7 +134,7 @@ public class RestauranteServiceImpl implements RestauranteService {
         // Converter lista de entidades para lista de DTOs
         return restaurantesAtivos.stream()
                 .map(restaurante -> modelMapper.map(restaurante, RestauranteResponseDTO.class))
-                .toList();
+                .collect(java.util.stream.Collectors.toList());
     }
 
     @Override
@@ -147,7 +147,7 @@ public class RestauranteServiceImpl implements RestauranteService {
         // Converter lista de entidades para lista de DTOs
         return top5Restaurantes.stream()
                 .map(restaurante -> modelMapper.map(restaurante, RestauranteResponseDTO.class))
-                .toList();
+                .collect(java.util.stream.Collectors.toList());
     }
 
     @Override
@@ -160,7 +160,7 @@ public class RestauranteServiceImpl implements RestauranteService {
         // Converter lista de entidades para lista de DTOs
         return relatorio.stream()
                 .map(restaurante -> modelMapper.map(restaurante, RelatorioVendas.class))
-                .toList();
+                .collect(java.util.stream.Collectors.toList());
     }
 
     @Override
@@ -173,7 +173,7 @@ public class RestauranteServiceImpl implements RestauranteService {
         // Converter lista de entidades para lista de DTOs
         return restaurantes.stream()
                 .map(restaurante -> modelMapper.map(restaurante, RestauranteResponseDTO.class))
-                .toList();
+                .collect(java.util.stream.Collectors.toList());
     }
     @Override
     public RestauranteResponseDTO inativarRestaurante(Long id) {

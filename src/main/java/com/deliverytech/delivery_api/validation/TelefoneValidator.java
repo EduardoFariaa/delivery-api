@@ -1,6 +1,6 @@
 package com.deliverytech.delivery_api.validation;
 
-import jakarta.validation.ConstraintValidator;
+import javax.validation.ConstraintValidator;
 
 public class TelefoneValidator implements ConstraintValidator<ValidTelefone, String> {
 
@@ -10,7 +10,7 @@ public class TelefoneValidator implements ConstraintValidator<ValidTelefone, Str
     }
 
     @Override
-    public boolean isValid(String telefone, jakarta.validation.ConstraintValidatorContext context) {
+    public boolean isValid(String telefone, javax.validation.ConstraintValidatorContext context) {
         return telefone != null && telefone.matches("\\(\\d{2}\\) \\d{4,5}-\\d{4}");
     }
     
